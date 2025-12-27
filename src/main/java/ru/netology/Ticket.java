@@ -1,7 +1,13 @@
 package ru.netology;
 
-import static java.lang.Character.getName;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.util.Comparator;
+
+
+@Setter
+@Getter
 public class Ticket implements Comparable<Ticket> {
     public int id;
     public int price;
@@ -18,48 +24,22 @@ public class Ticket implements Comparable<Ticket> {
     }
 
 
-    public String getFrom() {
-        return from;
-    }
-
-    public void setFrom(String from) {
-        this.from = from;
-    }
-
-    public String getTo() {
-        return to;
-    }
-
-    public void setTo(String to) {
-        this.to = to;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public int getPrice() {
-        return price;
-    }
-
-    public void setPrice(int price) {
-        this.price = price;
-    }
-
-    public int getDurationFlightInMin() {
-        return durationFlightInMin;
-    }
-
-    public void setDurationFlightInMin(int durationFlightInMin) {
-        this.durationFlightInMin = durationFlightInMin;
-    }
-
     @Override
     public int compareTo(Ticket o) {
         return Integer.compare(this.price, o.price);
     }
+
+    public static class TicketTimeComparator implements Comparator<Ticket> {
+        @Override
+        public int compare(Ticket t1, Ticket t2) {
+            return Integer.compare(t1.getDurationFlightInMin(), t2.getDurationFlightInMin());
+        }
+    }
+    public static class TicketTimeDescComparator implements Comparator<Ticket> {
+        @Override
+        public int compare(Ticket t1, Ticket t2) {
+            return Integer.compare(t2.getDurationFlightInMin(), t1.getDurationFlightInMin());
+        }
+    }
+
 }
